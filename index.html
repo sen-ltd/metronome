@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Metronome — AudioContext-precise click track</title>
+  <meta name="description" content="A metronome scheduled against Web Audio's AudioContext.currentTime. Drift-free timing, tap tempo, accents, and keyboard shortcuts.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Metronome</h1>
+      <p class="tagline">Scheduled against <code>AudioContext.currentTime</code> — not <code>setTimeout</code>.</p>
+    </header>
+
+    <section class="display" aria-label="beat indicator">
+      <div id="beats" class="beats" role="list"></div>
+      <div class="tempo">
+        <button id="bpmDown" class="bpm-btn" aria-label="decrease BPM">−</button>
+        <div class="bpm">
+          <input id="bpm" type="number" min="30" max="300" value="120" aria-label="beats per minute">
+          <span class="bpm-label">BPM</span>
+        </div>
+        <button id="bpmUp" class="bpm-btn" aria-label="increase BPM">+</button>
+      </div>
+      <input id="bpmSlider" type="range" min="30" max="300" value="120" aria-label="BPM slider">
+    </section>
+
+    <section class="controls">
+      <button id="playBtn" class="play" aria-label="start or stop">Start</button>
+      <button id="tapBtn" class="tap" aria-label="tap tempo">Tap</button>
+    </section>
+
+    <section class="signature">
+      <label for="sig">Time signature</label>
+      <select id="sig">
+        <option value="2/4">2/4</option>
+        <option value="3/4">3/4</option>
+        <option value="4/4" selected>4/4</option>
+        <option value="5/4">5/4</option>
+        <option value="6/8">6/8</option>
+        <option value="7/8">7/8</option>
+      </select>
+
+      <label for="accent">
+        <input id="accent" type="checkbox" checked> Accent beat 1
+      </label>
+    </section>
+
+    <section class="presets">
+      <h2>Presets</h2>
+      <div class="preset-grid">
+        <button class="preset" data-bpm="40"  data-sig="4/4">Largo · 40</button>
+        <button class="preset" data-bpm="60"  data-sig="4/4">Larghetto · 60</button>
+        <button class="preset" data-bpm="72"  data-sig="4/4">Adagio · 72</button>
+        <button class="preset" data-bpm="92"  data-sig="4/4">Andante · 92</button>
+        <button class="preset" data-bpm="108" data-sig="4/4">Moderato · 108</button>
+        <button class="preset" data-bpm="120" data-sig="4/4">Allegretto · 120</button>
+        <button class="preset" data-bpm="144" data-sig="4/4">Allegro · 144</button>
+        <button class="preset" data-bpm="168" data-sig="4/4">Vivace · 168</button>
+        <button class="preset" data-bpm="188" data-sig="4/4">Presto · 188</button>
+      </div>
+    </section>
+
+    <section class="shortcuts" aria-label="keyboard shortcuts">
+      <h2>Keyboard</h2>
+      <dl>
+        <dt>Space</dt><dd>Start / Stop</dd>
+        <dt>T</dt><dd>Tap tempo</dd>
+        <dt>↑ ↓</dt><dd>BPM ± 1</dd>
+        <dt>Shift + ↑ ↓</dt><dd>BPM ± 10</dd>
+      </dl>
+    </section>
+
+    <footer>
+      <p>
+        Raw Web Audio, no framework. Scheduling pattern inspired by Chris Wilson's
+        <a href="https://web.dev/articles/audio-scheduling" target="_blank" rel="noopener">A Tale of Two Clocks</a>.
+        <a href="https://github.com/sen-ltd/metronome" target="_blank" rel="noopener">Source on GitHub</a>.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
