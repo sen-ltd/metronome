@@ -52,3 +52,10 @@ The scheduler code is ~60 lines including test hooks — see `scheduler.js`.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/metronome/
+- 📝 dev.to: https://dev.to/sendotltd/why-settimeout-is-a-bad-metronome-and-what-to-use-instead-1n83
+<!-- /sen-publish:links -->
